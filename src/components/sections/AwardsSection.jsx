@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion'
 import { Medal } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
-import Reveal, { RevealGroup, revealItem } from '../ui/Reveal'
+import { RevealGroup, revealItem } from '../ui/Reveal'
 import Counter from '../ui/Counter'
-import MedalChart from '../ui/MedalChart'
 import Button from '../ui/Button'
 import { awards } from '../../data'
 
@@ -13,22 +12,28 @@ const MEDAL_META = [
   { key: 'bronze', label: 'Bürünc medal', color: 'var(--color-chart-bronze)' },
 ]
 
-export default function AwardsSection({ showChart = true, showCta = true }) {
+/**
+ * `showHeading={false}` — mükafatlar səhifəsində istifadə olunur:
+ * başlıq artıq PageHero-da var, təkrarlanmasın.
+ */
+export default function AwardsSection({ showCta = true, showHeading = true }) {
   return (
     <section id="mukafatlar" className="bg-section relative overflow-hidden py-20 lg:py-28">
       <div className="gold-glow pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading
-          number={awards.number}
-          eyebrow={awards.eyebrow}
-          title={awards.title}
-          intro={awards.intro}
-          align="center"
-        />
+        {showHeading && (
+          <SectionHeading
+            number={awards.number}
+            eyebrow={awards.eyebrow}
+            title={awards.title}
+            intro={awards.intro}
+            align="center"
+          />
+        )}
 
         {/* Cəmi medallar */}
-        <RevealGroup className="mt-14 grid gap-5 sm:grid-cols-3">
+        <RevealGroup className={`grid gap-5 sm:grid-cols-3 ${showHeading ? 'mt-14' : ''}`}>
           {MEDAL_META.map((meta) => (
             <motion.div
               key={meta.key}
@@ -52,23 +57,6 @@ export default function AwardsSection({ showChart = true, showCta = true }) {
             </motion.div>
           ))}
         </RevealGroup>
-
-        {/* Diaqram */}
-        {showChart && (
-          <Reveal
-            delay={0.1}
-            className="border-line-subtle rounded-card bg-card/40 mt-8 border p-6 sm:p-8"
-          >
-            <h3 className="text-fg text-lg font-semibold">İllər üzrə medal dinamikası</h3>
-            <p className="text-fg-muted mt-1.5 mb-8 text-sm">
-              Beynəlxalq yarışlarda qazanılan medalların illik bölgüsü.
-            </p>
-            <MedalChart
-              data={awards.byYear}
-              caption="Azərbaycan yığma komandasının illər üzrə qızıl, gümüş və bürünc medalları."
-            />
-          </Reveal>
-        )}
 
         {/* Seçilmiş nailiyyətlər */}
         <RevealGroup className="mt-8 grid gap-5 lg:grid-cols-3">

@@ -81,9 +81,8 @@ token dəyərlərini əvəz edir — utility sinifləri eynidir.
 - `light*` tokenləri **kontrast panel** üçündür: tünd rejimdə açıq, açıq
   rejimdə tünd olur — bölmələrin növbələşmə ritmi qorunur.
 
-Medal diaqramının rəngləri (`--color-chart-*`) hər iki rejim üçün ayrıca
-yoxlanılıb: işıqlıq zolağı, xroma həddi, rəng korluğunda ayırdetmə və
-səthlə kontrast.
+Medal rəngləri (`--color-chart-*`) hər iki rejim üçün ayrıca yoxlanılıb:
+işıqlıq zolağı, xroma həddi, rəng korluğunda ayırdetmə və səthlə kontrast.
 
 `prefers-reduced-motion` aktiv olduqda bütün dekorativ animasiyalar dayanır.
 

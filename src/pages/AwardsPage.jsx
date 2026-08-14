@@ -15,7 +15,7 @@ export default function AwardsPage() {
         intro={awards.intro}
         breadcrumbs={[{ label: 'Mükafatlar' }]}
       />
-      <AwardsSection showCta={false} />
+      <AwardsSection showCta={false} showHeading={false} />
       <CtaBand
         title="Nailiyyətlərimizi izləyin"
         text="Yeni medallar və yarış nəticələri barədə məlumat üçün xəbərlər bölməsinə baxın."

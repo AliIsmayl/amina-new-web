@@ -123,7 +123,7 @@ export const events = {
 
 /**
  * Medal statistikası — beynəlxalq yarışlarda qazanılan mükafatlar.
- * `byYear` diaqram üçün, `highlights` mükafat kartları üçün.
+ * `totals` sayğaclar üçün, `highlights` mükafat kartları üçün.
  */
 export const awards = {
   number: '06',
@@ -132,14 +132,6 @@ export const awards = {
   intro:
     'Azərbaycan yığma komandasının müxtəlif yaş qrupları üzrə beynəlxalq yarışlarda qazandığı medalların sayı.',
   totals: { gold: 128, silver: 96, bronze: 141 },
-  byYear: [
-    { year: '2021', gold: 12, silver: 9, bronze: 14 },
-    { year: '2022', gold: 16, silver: 11, bronze: 18 },
-    { year: '2023', gold: 21, silver: 15, bronze: 22 },
-    { year: '2024', gold: 25, silver: 18, bronze: 26 },
-    { year: '2025', gold: 30, silver: 22, bronze: 31 },
-    { year: '2026', gold: 24, silver: 21, bronze: 30 },
-  ],
   highlights: [
     {
       medal: 'gold',

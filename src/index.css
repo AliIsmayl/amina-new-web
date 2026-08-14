@@ -14,7 +14,7 @@
    Bölmələrin növbələşmə ritmi hər iki rejimdə eyni qalır.
 --------------------------------------------------------------------------- */
 @theme {
-  --font-sans: 'Montserrat Variable', Montserrat, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif;
 
   /* Səthlər — tünd rejim (default) */
   --color-base: #070d18;
@@ -62,13 +62,12 @@
   --color-header: #070d1866;
   --color-header-blur: #070d18e0;
 
-  /* Diaqram seriyaları — qızıl / gümüş / bürünc.
-     Dəyərlər dataviz validatoru ilə yoxlanılıb: işıqlıq zolağı, xroma həddi,
-     rəng korluğu ayırdetməsi və səthlə kontrast — hər iki rejimdə keçir. */
+  /* Medal rəngləri — qızıl / gümüş / bürünc.
+     Bir-birindən aydın seçilməsi yoxlanılıb (işıqlıq, xroma, rəng korluğunda
+     ayırdetmə, səthlə kontrast) — hər iki rejimdə keçir. */
   --color-chart-gold: #b08a24;
   --color-chart-silver: #5d93cf;
   --color-chart-bronze: #b56b33;
-  --color-chart-grid: #f2f5fa1a;
 
   /* Künc yumşaqlığı */
   --radius-soft: 4px;
@@ -106,11 +105,10 @@
   --color-header: #f5f7fba6;
   --color-header-blur: #f5f7fbe6;
 
-  /* Açıq fon üçün ayrıca yoxlanılmış seriya addımları */
+  /* Açıq fon üçün ayrıca yoxlanılmış medal tonları */
   --color-chart-gold: #a37c18;
   --color-chart-silver: #3f7fc4;
   --color-chart-bronze: #a35c2b;
-  --color-chart-grid: #0b152614;
 }
 
 :root {
