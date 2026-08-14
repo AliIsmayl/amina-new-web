@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo-mark.png" />
+    <link rel="apple-touch-icon" href="/logo-mark.png" />
+    <title>AMİNA — Azərbaycan Milli İdman Növləri Assosiasiyası</title>
+    <meta
+      name="description"
+      content="Azərbaycan Milli İdman Növləri Assosiasiyası — zorxana, pəhləvan güləşi, kəmər güləşi, çövgən, nərd və mütəhərrik oyunlar üzrə milli və beynəlxalq fəaliyyət."
+    />
+    <meta name="theme-color" content="#0b1526" />
+    <meta property="og:title" content="AMİNA — Azərbaycan Milli İdman Növləri Assosiasiyası" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="az_AZ" />
+    <!-- Rejim yanıb-sönməsinin qarşısını alır: React qalxmadan əvvəl tema tətbiq olunur -->
+    <script>
+      ;(() => {
+        try {
+          const saved = localStorage.getItem('amina-theme')
+          const theme =
+            saved ||
+            (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          document.documentElement.dataset.theme = theme
+        } catch {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,486 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Dizayn sistemi — AMİNA
+   Estetika: milli-beynəlxalq federasiya. Tünd göy səthlər, qızılı akesent.
+
+   Tokenlərin mənası rejimdən asılı deyil:
+     base / section / card / elevated → əsas səthlər
+     fg / fg-muted                    → həmin səthlərdəki mətn
+     gold*                            → sabit akesent (hər iki rejimdə qızılı)
+     navy*                            → brend göyü (düymələr, dolu səthlər)
+     light*                           → KONTRAST panel (tünd rejimdə açıq, əksinə)
+
+   Bölmələrin növbələşmə ritmi hər iki rejimdə eyni qalır.
+--------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Montserrat Variable', Montserrat, ui-sans-serif, system-ui, sans-serif;
+
+  /* Səthlər — tünd rejim (default) */
+  --color-base: #070d18;
+  --color-section: #0b1526;
+  --color-card: #101d33;
+  --color-elevated: #16263f;
+
+  /* Mətn */
+  --color-fg: #f2f5fa;
+  --color-fg-muted: #93a3bd;
+
+  /* Qızılı akesent — brendin ikinci rəngi, hər iki rejimdə sabit */
+  --color-gold: #ccb892;
+  --color-gold-soft: #e2d2b0;
+  --color-gold-deep: #a8946e;
+
+  /* Brend göyü — dolu səthlər və birinci dərəcəli düymələr */
+  --color-navy: #18407c;
+  --color-navy-light: #2b5aa6;
+
+  /* Akesent mətn rəngi — fonun tonuna görə dəyişir */
+  --color-accent-text: #d9c69f;
+
+  /* Dolu səthlərin üzərindəki mətn — rejimdən asılı deyil */
+  --color-on-gold: #0b1526;
+  --color-on-navy: #f2f5fa;
+
+  /* Fotoların üzərindəki pərdə — hər iki rejimdə tünd qalır */
+  --color-photo-veil: #070d18;
+
+  /* Xətlər / konturlar */
+  --color-line: #ccb89233;
+  --color-line-strong: #ccb89266;
+  --color-line-subtle: #f2f5fa14;
+  --color-grid-line: #ccb8921a;
+
+  /* Kontrast panel */
+  --color-light: #f4f6fa;
+  --color-light-fg: #0b1526;
+  --color-light-muted: #4a5a75;
+  --color-light-line: #0b15261f;
+  --color-grid-line-light: #18407c12;
+
+  /* Başlıq fonu — sürüşmədən əvvəl / sonra */
+  --color-header: #070d1866;
+  --color-header-blur: #070d18e0;
+
+  /* Diaqram seriyaları — qızıl / gümüş / bürünc.
+     Dəyərlər dataviz validatoru ilə yoxlanılıb: işıqlıq zolağı, xroma həddi,
+     rəng korluğu ayırdetməsi və səthlə kontrast — hər iki rejimdə keçir. */
+  --color-chart-gold: #b08a24;
+  --color-chart-silver: #5d93cf;
+  --color-chart-bronze: #b56b33;
+  --color-chart-grid: #f2f5fa1a;
+
+  /* Künc yumşaqlığı */
+  --radius-soft: 4px;
+  --radius-card: 10px;
+
+  --default-transition-duration: 0.15s;
+}
+
+/* Açıq rejim — yalnız tokenlər dəyişir, utility-lər eyni qalır ------------ */
+:root[data-theme='light'] {
+  --color-base: #f5f7fb;
+  --color-section: #e9edf5;
+  --color-card: #ffffff;
+  --color-elevated: #eef2f8;
+
+  --color-fg: #0b1526;
+  --color-fg-muted: #4a5a75;
+
+  /* Qızılı açıq fonda oxunmur — mətn akesenti göyə keçir */
+  --color-accent-text: #18407c;
+  --color-gold-deep: #8f7c56;
+
+  --color-line: #18407c2e;
+  --color-line-strong: #18407c59;
+  --color-line-subtle: #0b15261f;
+  --color-grid-line: #18407c12;
+
+  /* Kontrast panel açıq rejimdə tündləşir */
+  --color-light: #0b1526;
+  --color-light-fg: #f2f5fa;
+  --color-light-muted: #93a3bd;
+  --color-light-line: #f2f5fa24;
+  --color-grid-line-light: #ccb8921f;
+
+  --color-header: #f5f7fba6;
+  --color-header-blur: #f5f7fbe6;
+
+  /* Açıq fon üçün ayrıca yoxlanılmış seriya addımları */
+  --color-chart-gold: #a37c18;
+  --color-chart-silver: #3f7fc4;
+  --color-chart-bronze: #a35c2b;
+  --color-chart-grid: #0b152614;
+}
+
+:root {
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-base);
+  color: var(--color-fg);
+  font-family: var(--font-sans), sans-serif;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-gold-deep) var(--color-base);
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-on-gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.bg-light :focus-visible,
+.bg-gold :focus-visible,
+.bg-navy :focus-visible {
+  outline-color: var(--color-base);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-deep);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Şəbəkə fonu — stadion/meydan xətti hissi ------------------------------- */
+.field-grid {
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.field-grid-light {
+  background-image:
+    linear-gradient(var(--color-grid-line-light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line-light) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Qızılı işıq ləkəsi — hero və bölmə fonları ----------------------------- */
+.gold-glow {
+  background: radial-gradient(70% 60% at 20% 10%, rgba(204, 184, 146, 0.16), transparent 70%);
+}
+.navy-glow {
+  background: radial-gradient(80% 70% at 80% 20%, rgba(43, 90, 166, 0.22), transparent 72%);
+}
+
+/* Hero şəklinin üzərindəki oxunaqlıq pərdəsi ----------------------------- */
+.hero-scrim {
+  background: linear-gradient(
+    100deg,
+    rgba(7, 13, 24, 0.96) 8%,
+    rgba(7, 13, 24, 0.78) 46%,
+    rgba(7, 13, 24, 0.42) 100%
+  );
+}
+:root[data-theme='light'] .hero-scrim {
+  background: linear-gradient(
+    100deg,
+    rgba(245, 247, 251, 0.97) 8%,
+    rgba(245, 247, 251, 0.85) 46%,
+    rgba(245, 247, 251, 0.5) 100%
+  );
+}
+
+/* Bölmə ayırıcısı --------------------------------------------------------- */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-line-strong) 50%, transparent);
+}
+
+/* Düymə işıqlanması ------------------------------------------------------- */
+.btn-glow {
+  transition:
+    box-shadow 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.btn-glow:hover {
+  box-shadow:
+    inset 0 0 22px rgba(255, 255, 255, 0.14),
+    0 0 26px rgba(204, 184, 146, 0.34);
+}
+.btn-glow-navy:hover {
+  box-shadow:
+    inset 0 0 22px rgba(204, 184, 146, 0.2),
+    0 0 26px rgba(43, 90, 166, 0.45);
+}
+
+/* Link altxətti ----------------------------------------------------------- */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -0.35em;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition: transform 0.25s;
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-underline[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* Qızılı başlıq gradienti ------------------------------------------------- */
+.gold-text {
+  background: linear-gradient(
+    100deg,
+    var(--color-gold-deep),
+    var(--color-gold-soft) 45%,
+    var(--color-gold-deep)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shift 7s ease-in-out infinite;
+}
+@keyframes gold-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Kart — kursor işığı ----------------------------------------------------- */
+.spot-card {
+  position: relative;
+  isolation: isolate;
+}
+.spot-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(204, 184, 146, 0.18),
+    transparent 65%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Şəkil filtrləri --------------------------------------------------------- */
+.photo-card,
+.photo-portrait,
+.photo-ghost,
+.photo-overlay {
+  transition:
+    filter 0.55s,
+    opacity 0.55s,
+    transform 0.55s;
+}
+.photo-card {
+  filter: grayscale(0.6) contrast(1.06) brightness(0.92);
+}
+.photo-portrait {
+  filter: grayscale(1) contrast(1.08);
+}
+.photo-ghost {
+  filter: grayscale(1);
+  opacity: 0.18;
+}
+.photo-overlay {
+  opacity: 0.34;
+}
+:root[data-theme='light'] .photo-overlay {
+  opacity: 0.2;
+}
+:root[data-theme='light'] .photo-ghost {
+  opacity: 0.1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .photo-card {
+    filter: grayscale(0) contrast(1.06) brightness(0.94);
+    transform: scale(1.05);
+  }
+  .group:hover .photo-portrait {
+    filter: grayscale(0) contrast(1.08);
+  }
+  .group:hover .photo-ghost {
+    opacity: 0.32;
+    transform: scale(1.04);
+  }
+  .group:hover .photo-overlay {
+    opacity: 0.16;
+  }
+}
+/* Toxunma cihazlarında hover yoxdur — görünəndə açılır */
+@media (hover: none) {
+  [data-revealed='true'] .photo-card {
+    filter: grayscale(0) contrast(1.06) brightness(0.94);
+  }
+  [data-revealed='true'] .photo-portrait {
+    filter: grayscale(0) contrast(1.08);
+  }
+  [data-revealed='true'] .photo-ghost {
+    opacity: 0.32;
+  }
+  [data-revealed='true'] .photo-overlay {
+    opacity: 0.16;
+  }
+}
+
+/* Hero fonunun yavaş zoom-u ---------------------------------------------- */
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(0, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+.kenburns {
+  animation: kenburns 34s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Sürüşən lent — idman növlərinin adları --------------------------------- */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+  will-change: transform;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Yüklənmə göstəricisi — dönən medal halqası ----------------------------- */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-spin {
+  animation: ring-spin 1.15s linear infinite;
+}
+@keyframes ring-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.ring-spin-rev {
+  animation: ring-spin-rev 1.7s linear infinite;
+}
+@keyframes loader-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.loader-pulse {
+  animation: loader-pulse 1.3s ease-in-out infinite;
+}
+
+/* Canlı nöqtə — yaxın tədbir göstəricisi --------------------------------- */
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.live-ping {
+  animation: live-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Hərəkət azaldılması — bütün dekorativ animasiyalar dayanır ------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+  .kenburns,
+  .marquee-track,
+  .gold-text,
+  .loader-pulse,
+  .live-ping,
+  .ring-spin,
+  .ring-spin-rev {
+    animation: none;
+  }
+  .gold-text {
+    color: var(--color-gold);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    background: none;
+  }
+  .link-underline::after,
+  .photo-card,
+  .photo-portrait,
+  .photo-ghost,
+  .photo-overlay {
+    transition: none;
+  }
+}
